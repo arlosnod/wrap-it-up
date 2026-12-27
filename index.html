@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrap It Up | Your Christmas, our problem.</title>
+<meta name="description" content="Wrap It Up: door-to-door Christmas takedown. We haul away your Christmas tree and take down your outdoor lights.">
+<link rel="canonical" href="https://takeitdown.company/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wrap It Up">
+<meta property="og:title" content="Wrap It Up | Your Christmas, our problem.">
+<meta property="og:description" content="Door-to-door Christmas takedown. We haul away your tree and take down your outdoor lights. Get a free quote.">
+<meta property="og:url" content="https://takeitdown.company/">
+<meta property="og:image" content="https://takeitdown.company/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pine-900: #06170f;
+    --pine-800: #0a2219;
+    --pine-700: #103526;
+    --pine-600: #17513a;
+    --red: #d62839;
+    --red-deep: #a81826;
+    --gold: #f2c14e;
+    --cream: #fbf3e4;
+    --cream-2: #f3e6cf;
+    --ink: #1b2a22;
+    --display: "Berkshire Swash", Georgia, "Times New Roman", serif;
+    --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--pine-800);
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  a { color: inherit; }
+  section[id] { scroll-margin-top: 110px; }
+
+  .wrap { width: min(1160px, 100% - 48px); margin-inline: auto; }
+
+  #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+
+  /* ---------- Nav + string lights ---------- */
+  .nav { position: sticky; top: 0; z-index: 50; background: var(--pine-900); border-bottom: 3px solid #03100a; }
+  .nav-in { display: flex; align-items: center; gap: 28px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--cream); margin-right: auto; }
+  .brand svg { width: 34px; height: 40px; flex: none; }
+  .brand b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.4rem; line-height: 1; }
+  .brand small { display: block; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+  .nav nav { display: flex; gap: 26px; }
+  .nav nav a { color: var(--cream); text-decoration: none; font-weight: 500; font-size: .96rem; opacity: .85; }
+  .nav nav a:hover { opacity: 1; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 6px; }
+  .lights { position: absolute; left: 0; top: 100%; width: 100%; height: 62px; pointer-events: none; overflow: visible; }
+  .bulb { animation: twinkle 3s ease-in-out infinite; }
+  .bulb-glow { animation: twinkle-glow 3s ease-in-out infinite; }
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+  @keyframes twinkle-glow { 0%, 100% { opacity: .34; } 50% { opacity: .06; } }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: 700 1rem/1 var(--body); text-decoration: none; cursor: pointer;
+    padding: 17px 28px; border-radius: 999px; border: 0;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn-red { background: var(--red); color: #fff; box-shadow: 0 5px 0 var(--red-deep), 0 14px 24px rgba(0,0,0,.28); }
+  .btn-red:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--red-deep), 0 18px 28px rgba(0,0,0,.3); }
+  .btn-red:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--red-deep); }
+  .btn-ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 2px rgba(251,243,228,.55); }
+  .btn-ghost:hover { box-shadow: inset 0 0 0 2px var(--cream); background: rgba(251,243,228,.08); }
+  .btn-gold { background: var(--gold); color: #3a2a00; box-shadow: 0 5px 0 #b98a1a, 0 14px 24px rgba(0,0,0,.28); }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #b98a1a, 0 18px 28px rgba(0,0,0,.3); }
+  .btn-gold:active { transform: translateY(4px); box-shadow: 0 1px 0 #b98a1a; }
+  .btn-sm { padding: 12px 20px; font-size: .92rem; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+  .eyebrow { font: 700 .8rem/1.2 var(--body); letter-spacing: .22em; text-transform: uppercase; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; color: var(--cream);
+    background:
+      radial-gradient(900px 600px at 76% 48%, rgba(242,193,78,.16), transparent 62%),
+      radial-gradient(1200px 800px at 20% 0%, #17513a 0%, transparent 60%),
+      linear-gradient(#0a2219, #06170f);
+  }
+  .hero::before { /* far-off stars */
+    content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image:
+      radial-gradient(2px 2px at 12% 22%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 31% 12%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 47% 30%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 58% 9%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 88% 16%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 6% 58%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 40% 64%, #fff 50%, transparent 51%);
+  }
+  .hero-in {
+    position: relative;
+    display: grid; grid-template-columns: 1.08fr .92fr; gap: 24px; align-items: end;
+    padding-top: 96px;
+  }
+  .hero-copy { padding-bottom: 150px; align-self: center; }
+  .hero .eyebrow { color: var(--gold); }
+  .hero h1 { font-size: clamp(3rem, 7vw, 6.1rem); margin: 18px 0 24px; text-shadow: 0 4px 0 rgba(0,0,0,.25); }
+  .hero h1 em { font-style: normal; color: var(--gold); display: block; }
+  .hero p.lede { font-size: 1.2rem; max-width: 31em; color: rgba(251,243,228,.88); }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 34px 0 0; padding: 0; list-style: none; font-weight: 500; font-size: .96rem; color: rgba(251,243,228,.85); }
+  .chips li { display: flex; align-items: center; gap: 9px; }
+  .chips li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(214,40,57,.28); }
+  .chips li:nth-child(2)::before { background: var(--gold); box-shadow: 0 0 0 3px rgba(242,193,78,.28); }
+  .chips li:nth-child(3)::before { background: #5fe08a; box-shadow: 0 0 0 3px rgba(95,224,138,.25); }
+
+  .hero-art { position: relative; text-align: center; margin-bottom: 34px; }
+  #tree { display: block; width: 100%; max-width: max(300px, min(480px, calc((100vh - 290px) / 1.35))); height: auto; margin: 0 auto; overflow: visible; }
+  #treeBody { transform-origin: 200px 478px; }
+  .orn { transition: transform .5s ease, opacity .3s ease; }
+  .star { transform-box: fill-box; transform-origin: center; transition: transform .6s ease, opacity .3s ease; }
+  .gl, .glw { transition: fill .4s ease, opacity .4s ease; }
+  .glw { animation: twinkle-glow 2.6s ease-in-out infinite; }
+
+  .down .orn {
+    transform: translateY(var(--fall)); opacity: 0;
+    transition: transform .7s cubic-bezier(.55,0,.95,.45) var(--d), opacity .15s linear calc(var(--d) + .62s);
+  }
+  .down .star { transform: translate(70px, 430px) rotate(220deg); opacity: 0;
+    transition: transform .9s cubic-bezier(.55,0,.95,.45) .15s, opacity .15s linear .95s; }
+  .down .gl { fill: #2c4a3c; }
+  .down .glw { opacity: 0; animation: none; }
+  .down #treeBody { animation: timber 2.1s cubic-bezier(.6,0,.4,1) 1.25s forwards; }
+  @keyframes timber {
+    0%   { transform: translateX(0) rotate(0deg); opacity: 1; }
+    30%  { transform: translateX(0) rotate(86deg); opacity: 1; }
+    36%  { transform: translateX(0) rotate(82deg); opacity: 1; }
+    42%  { transform: translateX(0) rotate(86deg); opacity: 1; }
+    55%  { transform: translateX(0) rotate(86deg); opacity: 1; }
+    100% { transform: translateX(900px) rotate(86deg); opacity: 1; }
+  }
+  .gone {
+    position: absolute; left: 0; right: 0; top: 40%; opacity: 0; pointer-events: none;
+    font-family: var(--display); font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: 1.15; color: var(--cream);
+    transition: opacity .3s ease;
+  }
+  .gone span { display: block; color: var(--gold); }
+  .down ~ .gone { opacity: 1; transition: opacity .6s ease 3.1s; }
+  .takedown-btn { position: relative; z-index: 4; margin-top: -8px; }
+
+  .drift { position: absolute; left: 0; bottom: -1px; width: 100%; height: 110px; z-index: 3; display: block; pointer-events: none; }
+
+  /* ---------- What we do (tabs) ---------- */
+  .what { background: var(--cream); padding: 70px 0 110px; position: relative; }
+  .what .eyebrow, .book .eyebrow { color: var(--red); }
+  .sec-head { max-width: 760px; margin-bottom: 40px; }
+  .sec-head h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); margin-top: 14px; color: #0f3a29; }
+  .sec-head p { margin-top: 16px; font-size: 1.1rem; color: #3d4c44; max-width: 38em; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+  .tab {
+    font: 700 1rem/1 var(--body); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 24px; border-radius: 999px;
+    background: #fff; color: #0f3a29; border: 2px solid #e4d5b8;
+    transition: background .15s ease, color .15s ease, border-color .15s ease, transform .12s ease;
+  }
+  .tab svg { width: 22px; height: 22px; flex: none; }
+  .tab:hover { border-color: var(--red); transform: translateY(-1px); }
+  .tab[aria-selected="true"] { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 5px 0 var(--red-deep); }
+
+  .panel { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+  .panel[hidden] { display: none; }
+  .scene {
+    border: 10px solid #fff; border-radius: 22px; overflow: hidden; background: #fff;
+    box-shadow: 0 24px 50px rgba(27,42,34,.22), 0 2px 0 #e4d5b8;
+    transform: rotate(-1.4deg);
+  }
+  .scene svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .panel h3 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); color: #0f3a29; }
+  .panel p { margin-top: 16px; font-size: 1.08rem; color: #3d4c44; }
+  .ticks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+  .ticks li { display: flex; gap: 14px; align-items: flex-start; font-weight: 500; }
+  .ticks li::before {
+    content: ""; flex: none; width: 22px; height: 22px; margin-top: 3px; border-radius: 50%;
+    background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
+  }
+
+  /* ---------- How it works ---------- */
+  .candy { height: 16px; background: repeating-linear-gradient(135deg, var(--red) 0 16px, #fff 16px 32px); }
+  .how {
+    color: var(--cream); padding: 96px 0 104px;
+    background-color: #a81826;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 18px, transparent 18px 72px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 18px, transparent 18px 72px),
+      repeating-linear-gradient(0deg, transparent 0 44px, rgba(242,193,78,.28) 44px 46px, transparent 46px 72px),
+      repeating-linear-gradient(90deg, transparent 0 44px, rgba(242,193,78,.28) 44px 46px, transparent 46px 72px);
+  }
+  .how .eyebrow { color: var(--gold); }
+  .how .sec-head h2 { color: #fff; }
+  .how .sec-head p { color: rgba(255,255,255,.9); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; padding: 0; margin: 0; counter-reset: step; }
+  .steps li {
+    counter-increment: step; position: relative;
+    background: var(--cream); color: var(--ink); border-radius: 22px; padding: 34px 30px 32px;
+    box-shadow: 0 8px 0 rgba(0,0,0,.25);
+  }
+  .steps li::before {
+    content: counter(step); display: grid; place-items: center;
+    width: 62px; height: 62px; border-radius: 50%; margin-bottom: 20px;
+    font: 400 2rem/1 var(--display); color: #fff; background: var(--pine-600);
+    box-shadow: inset 0 -5px 0 rgba(0,0,0,.2), 0 0 0 5px var(--gold);
+  }
+  .steps h3 { font-size: 1.8rem; color: #0f3a29; }
+  .steps p { margin-top: 10px; color: #3d4c44; }
+
+  /* ---------- Crew ---------- */
+  .crew {
+    color: var(--cream); padding: 104px 0 120px; position: relative;
+    background:
+      radial-gradient(900px 500px at 85% 10%, rgba(214,40,57,.18), transparent 60%),
+      radial-gradient(900px 600px at 10% 90%, #17513a, transparent 60%),
+      var(--pine-800);
+  }
+  .crew .eyebrow { color: var(--gold); }
+  .crew .sec-head h2 { color: var(--cream); }
+  .crew .sec-head p { color: rgba(251,243,228,.82); }
+  .people { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 80px; }
+  .person {
+    position: relative; background: var(--cream); color: var(--ink);
+    border-radius: 24px; padding: 150px 34px 36px; text-align: center;
+    box-shadow: 0 10px 0 rgba(0,0,0,.3);
+  }
+  .person .orn-avatar { position: absolute; left: 50%; top: -74px; width: 170px; transform: translateX(-50%); filter: drop-shadow(0 12px 14px rgba(0,0,0,.3)); transform-origin: 50% 0; }
+  .person:hover .orn-avatar { animation: swing 1.6s ease-in-out; }
+  @keyframes swing { 0%,100% { transform: translateX(-50%) rotate(0); } 25% { transform: translateX(-50%) rotate(7deg); } 60% { transform: translateX(-50%) rotate(-5deg); } 85% { transform: translateX(-50%) rotate(2deg); } }
+  .person h3 { font-size: 2.4rem; color: #0f3a29; }
+  .person .role { margin-top: 8px; color: var(--red); }
+  .person p.bio { margin-top: 16px; color: #3d4c44; }
+  .photo-note { margin-top: 18px; font-size: .88rem; color: #6b776f; }
+
+  .ph { border: 1.5px dashed var(--red); border-radius: 8px; padding: 1px 8px; background: rgba(214,40,57,.07); }
+  .ph-block { display: block; padding: 14px 16px; }
+
+  /* ---------- Hero phone line ---------- */
+  .hero-phone { margin-top: 22px; font-size: 1rem; color: rgba(251,243,228,.85); }
+  .hero-phone a { color: var(--cream); font-weight: 700; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 5px; }
+  .hero-phone a:hover { color: var(--gold); }
+
+  /* ---------- FAQ ---------- */
+  .faq { background: var(--cream); padding: 30px 0 56px; }
+  .faq .eyebrow { color: var(--red); }
+  .faq-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 56px; align-items: start; }
+  .faq .sec-head { margin-bottom: 0; }
+  .qa { display: grid; gap: 12px; }
+  .qa details { background: #fff; border: 2px solid #e4d5b8; border-radius: 16px; }
+  .qa details[open] { border-color: var(--red); }
+  .qa summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px 22px; font-weight: 700; font-size: 1.05rem; color: #0f3a29; border-radius: 14px; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary::after { content: "+"; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff; font: 700 1.25rem/30px var(--body); text-align: center; }
+  .qa details[open] summary::after { content: "\2212"; background: var(--pine-600); }
+  .qa .ans { padding: 0 22px 20px; color: #3d4c44; }
+  .qa .ans .ph-block { margin: 10px 0 4px; padding: 8px 12px; }
+
+  /* ---------- What happens next ---------- */
+  .next-title { margin-top: 30px; color: var(--red); }
+  .next { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 12px; counter-reset: n; }
+  .next li { counter-increment: n; display: flex; gap: 14px; align-items: flex-start; color: #3d4c44; }
+  .next li::before { content: counter(n); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--pine-600); color: #fff; font: 700 .92rem/30px var(--body); text-align: center; }
+
+  /* ---------- Phone-only action bar ---------- */
+  .callbar { display: none; }
+
+  /* ---------- Santa placements ---------- */
+  .head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+  .head-row .sec-head { flex: 1; }
+  .santa-tree { width: 250px; flex: none; margin-bottom: 26px; filter: drop-shadow(0 10px 10px rgba(27,42,34,.18)); }
+  .santa-foot { width: 120px; display: block; margin: 0 auto 18px; }
+
+  /* ---------- Quote survey ---------- */
+  .book { background: var(--cream); padding: 40px 0 110px; position: relative; }
+  .book-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 56px; align-items: start; }
+  .book h2 { font-size: clamp(2.3rem, 5vw, 4rem); color: #0f3a29; margin-top: 14px; }
+  .book p.lede { margin-top: 18px; font-size: 1.12rem; color: #3d4c44; max-width: 30em; }
+  .facts { display: grid; gap: 12px; margin: 34px 0 0; }
+  .fact { background: #fff; border: 2px solid #e4d5b8; border-radius: 16px; padding: 16px 20px; }
+  .fact dt { font: 700 .74rem/1.2 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+  .fact dd { margin: 6px 0 0; font-family: var(--display); font-size: 1.35rem; line-height: 1.2; color: #0f3a29; }
+  .fact dd.nums { display: grid; gap: 6px; font: 700 1.3rem/1.2 var(--body); }
+  .nums a { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: #0f3a29; }
+  .nums a:hover { color: var(--red-deep); }
+  .nums a span { font: 700 .74rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: #6b776f; width: 3.4em; }
+
+  .form-wrap { position: relative; margin-top: 96px; }
+  .peek-head { position: absolute; right: 44px; top: -122px; width: 176px; z-index: 0; }
+  .mitt { position: absolute; top: -15px; width: 38px; height: 32px; z-index: 2; border-radius: 18px 18px 14px 14px; background: var(--pine-600); box-shadow: inset 0 -5px 0 rgba(0,0,0,.22), 0 -7px 0 0 #fff; }
+  .mitt.l { right: 196px; } .mitt.r { right: 30px; }
+  .form-card { position: relative; z-index: 1; background: #fff; border: 2px solid #e4d5b8; border-radius: 26px; padding: 36px; box-shadow: 0 22px 46px rgba(27,42,34,.16); }
+  .form-card h3 { font-size: 1.9rem; color: #0f3a29; }
+  .form-card .sub { margin-top: 6px; color: #56645c; font-size: .98rem; }
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .field { display: grid; gap: 6px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  .field label, .field legend { font-weight: 700; font-size: .92rem; color: #0f3a29; padding: 0; }
+  .field .opt { font-weight: 400; color: #6b776f; }
+  .field[hidden] { display: none; }
+  .field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea {
+    width: 100%; font: inherit; color: var(--ink); background: #fffdf8;
+    border: 2px solid #e4d5b8; border-radius: 12px; padding: 12px 14px; min-height: 50px;
+  }
+  .field textarea { min-height: 96px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px rgba(214,40,57,.15); }
+  fieldset.field { border: 0; margin: 0; padding: 0; }
+  .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+  .field .pick { position: relative; display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 16px; border: 2px solid #e4d5b8; border-radius: 16px; background: #fffdf8; font-weight: 700; color: #0f3a29; transition: border-color .15s ease, background .15s ease; }
+  .pick input { width: 22px; height: 22px; margin: 0; accent-color: var(--red); flex: none; }
+  .pick svg { width: 30px; height: 30px; flex: none; color: var(--pine-600); }
+  .pick:hover { border-color: var(--red); }
+  .pick:has(input:checked) { border-color: var(--red); background: #fff1f0; }
+  .pick:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .radios { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 6px; }
+  .radios label, .field .agree { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; font-size: .96rem; color: var(--ink); cursor: pointer; }
+  .radios input, .agree input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--red); flex: none; }
+  .agree a { color: var(--red-deep); font-weight: 700; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-card .btn { width: 100%; margin-top: 22px; font-size: 1.08rem; padding: 19px 28px; }
+  .form-card .btn[disabled] { opacity: .65; cursor: progress; }
+  .form-msg { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-weight: 500; background: #fff1f0; border: 2px solid var(--red); color: #7a0f1c; }
+  .form-msg:empty { display: none; }
+  .form-done { text-align: center; padding: 18px 0 6px; }
+  .form-done svg { width: 150px; }
+  .form-done h3 { font-size: 2.3rem; margin-top: 10px; }
+  .form-done p { margin-top: 12px; color: #3d4c44; font-size: 1.08rem; }
+
+  .drift-top { display: block; width: 100%; height: 90px; margin-top: -89px; position: relative; z-index: 3; pointer-events: none; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--pine-900); color: var(--cream); text-align: center; padding: 70px 0 60px; }
+  footer .slogan { font-family: var(--display); font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1.05; }
+  footer .slogan em { font-style: normal; color: var(--gold); }
+  footer small { display: block; margin-top: 22px; font-size: .9rem; color: rgba(251,243,228,.6); letter-spacing: .04em; }
+  .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 30px 0 0; padding: 0; list-style: none; }
+  .foot-links a { color: var(--cream); font-weight: 500; text-decoration: underline; text-decoration-color: rgba(251,243,228,.4); text-underline-offset: 5px; }
+  .foot-links a:hover { text-decoration-color: var(--gold); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .nav nav { display: none; }
+    .hero-in { grid-template-columns: 1fr; padding-top: 96px; }
+    .hero-copy { padding-bottom: 20px; }
+    .hero-art { margin-bottom: 40px; }
+    #tree { max-width: 340px; }
+    .panel, .book-grid, .faq-grid { grid-template-columns: 1fr; gap: 34px; }
+    .steps { grid-template-columns: 1fr; }
+    .people { grid-template-columns: 1fr; gap: 110px; }
+    .santa-tree { width: 170px; }
+  }
+  @media (max-width: 760px) {
+    .callbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px;
+      padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+      background: var(--pine-900); border-top: 3px solid #03100a;
+      transition: transform .25s ease;
+    }
+    .callbar.is-hidden { transform: translateY(120%); }
+    .callbar .btn { padding: 15px 12px; font-size: .98rem; }
+    footer { padding-bottom: 150px; }
+  }
+  @media (max-width: 640px) {
+    .head-row { flex-direction: column-reverse; align-items: flex-start; gap: 0; }
+    .santa-tree { width: 150px; margin-bottom: 10px; }
+    .fgrid, .picks { grid-template-columns: 1fr; }
+    .form-card { padding: 26px 20px; }
+  }
+  @media (max-width: 520px) {
+    .wrap { width: calc(100% - 36px); }
+    .brand small { display: none; }
+    .tab { padding: 13px 18px; font-size: .94rem; }
+    .nav .btn-sm { padding: 11px 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .bulb, .bulb-glow, .glw { animation: none; }
+    .orn, .star, .down .orn, .down .star { transition: opacity .2s linear; transform: none; }
+    .down #treeBody { animation: none; opacity: 0; }
+    .down ~ .gone { transition: opacity .2s linear; }
+    .person:hover .orn-avatar { animation: none; }
+    .callbar { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- Shared drawings used by the scenes below -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d2a3f"/><stop offset="1" stop-color="#1b4a5c"/>
+    </linearGradient>
+    <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd3ee"/><stop offset=".7" stop-color="#ffe2bd"/><stop offset="1" stop-color="#ffd0a1"/>
+    </linearGradient>
+    <radialGradient id="ballRed" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ff5b6b"/><stop offset=".55" stop-color="#d62839"/><stop offset="1" stop-color="#8f1220"/>
+    </radialGradient>
+    <radialGradient id="ballGreen" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#4fcf8c"/><stop offset=".55" stop-color="#1f8f5a"/><stop offset="1" stop-color="#0e4a2f"/>
+    </radialGradient>
+
+    <symbol id="s-house" viewBox="0 0 300 210">
+      <rect x="208" y="42" width="28" height="56" fill="#7a2323"/>
+      <rect x="203" y="34" width="38" height="12" rx="6" fill="#fff"/>
+      <rect x="40" y="100" width="220" height="110" fill="#f3e3c8"/>
+      <rect x="40" y="100" width="220" height="12" fill="#000" opacity=".1"/>
+      <polygon points="20,104 150,28 280,104" fill="#9b2c2c"/>
+      <path d="M12,108 L150,22 L288,108 L266,108 L150,42 L34,108 Z" fill="#fff"/>
+      <circle cx="150" cy="80" r="11" fill="#ffd166" stroke="#7a2323" stroke-width="3"/>
+      <rect x="64" y="130" width="46" height="42" rx="3" fill="#ffd166" stroke="#7a2323" stroke-width="3"/>
+      <path d="M87,130v42M64,151h46" stroke="#7a2323" stroke-width="2.5"/>
+      <rect x="190" y="130" width="46" height="42" rx="3" fill="#ffd166" stroke="#7a2323" stroke-width="3"/>
+      <path d="M213,130v42M190,151h46" stroke="#7a2323" stroke-width="2.5"/>
+      <rect x="133" y="138" width="36" height="72" rx="4" fill="#b3202c"/>
+      <circle cx="162" cy="178" r="2.6" fill="#ffd166"/>
+      <circle cx="151" cy="160" r="9" fill="none" stroke="#2f8f5b" stroke-width="5.5"/>
+      <circle cx="151" cy="169" r="3" fill="#d62839"/>
+    </symbol>
+
+    <symbol id="s-truck" viewBox="-30 0 290 130">
+      <!-- tree lying in the bed, tip hanging off the tailgate -->
+      <rect x="112" y="42" width="22" height="9" fill="#6b4226"/>
+      <polygon points="122,18 122,74 58,46" fill="#1c6e45"/>
+      <polygon points="92,22 92,70 24,46" fill="#218052"/>
+      <polygon points="60,27 60,65 -22,46" fill="#2ba36a"/>
+      <!-- truck -->
+      <rect x="6" y="56" width="136" height="40" rx="5" fill="#c8102e"/>
+      <rect x="6" y="56" width="136" height="7" rx="3" fill="#8f1220"/>
+      <path d="M140,96 V40 Q140,30 150,30 H190 Q198,30 204,38 L222,62 L240,66 Q250,68 250,78 V96 Z" fill="#d62839"/>
+      <path d="M150,38 H188 L204,60 H150 Z" fill="#ffe9a8"/>
+      <rect x="2" y="90" width="252" height="11" rx="5.5" fill="#7a0f1c"/>
+      <rect x="244" y="72" width="7" height="9" rx="2" fill="#ffd166"/>
+      <circle cx="54" cy="103" r="19" fill="#1a1a1a"/><circle cx="54" cy="103" r="8" fill="#d9d9d9"/>
+      <circle cx="200" cy="103" r="19" fill="#1a1a1a"/><circle cx="200" cy="103" r="8" fill="#d9d9d9"/>
+    </symbol>
+
+    <!-- Santa: head, then three poses built on it -->
+    <symbol id="santa-head" viewBox="0 0 200 210">
+      <path d="M46,116 C28,168 60,204 100,204 C140,204 172,168 154,116 Z" fill="#fff"/>
+      <circle cx="58" cy="168" r="19" fill="#fff"/><circle cx="80" cy="188" r="19" fill="#fff"/><circle cx="120" cy="188" r="19" fill="#fff"/><circle cx="142" cy="168" r="19" fill="#fff"/><circle cx="100" cy="192" r="17" fill="#fff"/>
+      <ellipse cx="100" cy="124" rx="45" ry="31" fill="#ffd9b8"/>
+      <circle cx="69" cy="136" r="9" fill="#ff9d94" opacity=".75"/><circle cx="131" cy="136" r="9" fill="#ff9d94" opacity=".75"/>
+      <ellipse cx="83" cy="122" rx="4.4" ry="5.4" fill="#2b2320"/><ellipse cx="117" cy="122" rx="4.4" ry="5.4" fill="#2b2320"/>
+      <circle cx="84.6" cy="120" r="1.6" fill="#fff"/><circle cx="118.6" cy="120" r="1.6" fill="#fff"/>
+      <path d="M90,154 Q100,166 110,154 Z" fill="#b3202c"/>
+      <path d="M100,141 C92,131 68,135 62,151 C78,158 94,154 100,146 C106,154 122,158 138,151 C132,135 108,131 100,141 Z" fill="#fff" stroke="#dfe8ee" stroke-width="1.2"/>
+      <circle cx="100" cy="136" r="8.5" fill="#f08a7b"/>
+      <path d="M42,98 C38,48 80,16 124,22 C158,27 180,52 184,88 C172,78 158,74 149,77 C152,86 154,94 156,98 Z" fill="#d62839"/>
+      <path d="M124,22 C158,27 180,52 184,88 C172,78 158,74 149,77 C146,58 138,38 124,22 Z" fill="#a81826"/>
+      <rect x="30" y="82" width="140" height="29" rx="14.5" fill="#fff"/>
+      <circle cx="185" cy="95" r="15" fill="#fff"/>
+    </symbol>
+
+    <symbol id="santa-wave" viewBox="0 0 220 300">
+      <path d="M158,206 L190,160" stroke="#d62839" stroke-width="30" stroke-linecap="round"/>
+      <circle cx="191" cy="158" r="17" fill="#fff"/>
+      <circle cx="199" cy="143" r="15" fill="#17513a"/>
+      <rect x="69" y="262" width="27" height="26" fill="#1d1d1d"/><rect x="124" y="262" width="27" height="26" fill="#1d1d1d"/>
+      <ellipse cx="80" cy="288" rx="25" ry="11" fill="#1d1d1d"/><ellipse cx="140" cy="288" rx="25" ry="11" fill="#1d1d1d"/>
+      <path d="M52,200 C52,166 168,166 168,200 L176,262 L44,262 Z" fill="#d62839"/>
+      <rect x="103" y="170" width="14" height="90" fill="#fff"/>
+      <rect x="38" y="250" width="144" height="22" rx="11" fill="#fff"/>
+      <rect x="49" y="220" width="122" height="17" fill="#1d1d1d"/>
+      <rect x="96" y="215" width="28" height="27" rx="5" fill="#f2c14e"/><rect x="104" y="223" width="12" height="11" rx="2" fill="#1d1d1d"/>
+      <path d="M60,204 L45,236" stroke="#d62839" stroke-width="30" stroke-linecap="round"/>
+      <circle cx="44" cy="240" r="17" fill="#fff"/>
+      <circle cx="40" cy="255" r="15" fill="#17513a"/>
+      <use href="#santa-head" x="20" y="0" width="180" height="189"/>
+    </symbol>
+
+    <symbol id="santa-tree" viewBox="0 0 330 300">
+      <!-- the tree over his shoulder -->
+      <g transform="translate(172,226) rotate(-33)">
+        <rect x="-16" y="-6" width="64" height="12" rx="3" fill="#6b4226"/>
+        <polygon points="40,-40 40,40 104,0" fill="#1c6e45"/>
+        <polygon points="78,-33 78,33 142,0" fill="#218052"/>
+        <polygon points="114,-26 114,26 180,0" fill="#2ba36a"/>
+        <circle cx="66" cy="-12" r="5" fill="#f2c14e"/><circle cx="100" cy="12" r="5" fill="#e23146"/><circle cx="132" cy="-8" r="5" fill="#fbf3e4"/>
+      </g>
+      <rect x="69" y="262" width="27" height="26" fill="#1d1d1d"/><rect x="124" y="262" width="27" height="26" fill="#1d1d1d"/>
+      <ellipse cx="80" cy="288" rx="25" ry="11" fill="#1d1d1d"/><ellipse cx="140" cy="288" rx="25" ry="11" fill="#1d1d1d"/>
+      <path d="M52,200 C52,166 168,166 168,200 L176,262 L44,262 Z" fill="#d62839"/>
+      <rect x="103" y="170" width="14" height="90" fill="#fff"/>
+      <rect x="38" y="250" width="144" height="22" rx="11" fill="#fff"/>
+      <rect x="49" y="220" width="122" height="17" fill="#1d1d1d"/>
+      <rect x="96" y="215" width="28" height="27" rx="5" fill="#f2c14e"/><rect x="104" y="223" width="12" height="11" rx="2" fill="#1d1d1d"/>
+      <path d="M60,204 L45,236" stroke="#d62839" stroke-width="30" stroke-linecap="round"/>
+      <circle cx="44" cy="240" r="17" fill="#fff"/>
+      <circle cx="40" cy="255" r="15" fill="#17513a"/>
+      <path d="M158,204 L168,218" stroke="#d62839" stroke-width="30" stroke-linecap="round"/>
+      <circle cx="170" cy="222" r="17" fill="#fff"/>
+      <circle cx="178" cy="224" r="15" fill="#17513a"/>
+      <use href="#santa-head" x="20" y="0" width="180" height="189"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Wrap It Up Christmas Takedown, home">
+      <svg viewBox="0 0 34 40" aria-hidden="true">
+        <rect x="14" y="31" width="6" height="8" fill="#8a5a36"/>
+        <polygon points="17,3 31,32 3,32" fill="#2ba36a"/>
+        <polygon points="17,3 26,21 8,21" fill="#3cc07f"/>
+        <circle cx="17" cy="4" r="3.2" fill="#f2c14e"/>
+        <circle cx="12" cy="25" r="2" fill="#d62839"/><circle cx="22" cy="27" r="2" fill="#f2c14e"/><circle cx="18" cy="16" r="2" fill="#d62839"/>
+      </svg>
+      <span><b>Wrap It Up</b><small>Christmas Takedown</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#what">What we do</a>
+      <a href="#how">How it works</a>
+      <a href="#crew">The crew</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-red btn-sm" href="#quote">Get a quote</a>
+  </div>
+  <svg id="lights" class="lights" aria-hidden="true"></svg>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">Door-to-door Christmas takedown</p>
+        <h1>Your Christmas, <em>our problem.</em></h1>
+        <p class="lede">The holiday's over and the tree is still in your living room. We come to your door, haul the tree away, and take the lights off your house, so you never have to touch a ladder.</p>
+        <div class="hero-cta">
+          <a class="btn btn-red" href="#quote">Get my quote today</a>
+          <a class="btn btn-ghost" href="#what">See what we do</a>
+        </div>
+        <p class="hero-phone">Or text us: Arlo <a href="sms:+13038950705">(303) 895-0705</a> &middot; Gabe <a href="sms:+13033458777">(303) 345-8777</a></p>
+        <ul class="chips">
+          <li>Christmas trees hauled off</li>
+          <li>Outdoor lights taken down</li>
+          <li>We come to you</li>
+        </ul>
+      </div>
+
+      <div class="hero-art">
+        <svg id="tree" viewBox="0 0 400 540" role="img" aria-label="A big decorated Christmas tree standing in the snow"></svg>
+        <p class="gone" aria-hidden="true">Gone.<span>That's the job.</span></p>
+        <button class="btn btn-gold takedown-btn" id="takedown" type="button" aria-pressed="false">Take it down</button>
+      </div>
+    </div>
+
+    <svg class="drift" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,58 C180,10 360,84 600,50 C820,20 1010,74 1200,40 C1300,22 1380,34 1440,50 V110 H0 Z" fill="#ffffff"/>
+      <path d="M0,84 C240,44 420,104 700,74 C940,48 1140,100 1440,66 V110 H0 Z" fill="#fbf3e4"/>
+    </svg>
+  </section>
+
+  <!-- ================= WHAT WE DO ================= -->
+  <section class="what" id="what">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="sec-head">
+          <p class="eyebrow">What we do</p>
+          <h2>Two guys, one job: un&#8209;Christmas your house.</h2>
+          <p>Putting it up is the fun part. Taking it down is a cold Saturday on a ladder. Hand that part to us. Even Santa clocks out on the 26th.</p>
+        </div>
+        <svg class="santa-tree" viewBox="0 0 330 300" role="img" aria-label="Santa carrying a Christmas tree away over his shoulder"><use href="#santa-tree"/></svg>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Our services">
+        <button class="tab" role="tab" id="tab-tree" aria-controls="panel-tree" aria-selected="true">
+          <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="9" y="17" width="4" height="4" fill="currentColor"/><polygon points="11,1 20,17 2,17" fill="currentColor"/></svg>
+          Christmas trees
+        </button>
+        <button class="tab" role="tab" id="tab-lights" aria-controls="panel-lights" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="8.5" y="2" width="5" height="5" rx="1" fill="currentColor"/><ellipse cx="11" cy="13.5" rx="5.5" ry="7" fill="currentColor"/></svg>
+          Outdoor lights
+        </button>
+        <button class="tab" role="tab" id="tab-both" aria-controls="panel-both" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1l2.6 6.6L21 8.2l-5.6 4.6L17.2 20 11 16l-6.2 4 1.8-7.2L1 8.2l7.4-.6z" fill="currentColor"/></svg>
+          The whole takedown
+        </button>
+      </div>
+
+      <!-- Trees -->
+      <div class="panel" role="tabpanel" id="panel-tree" aria-labelledby="tab-tree" tabindex="0">
+        <div class="scene">
+          <svg viewBox="0 0 480 320" role="img" aria-label="A red pickup hauling a Christmas tree away from a snowy house at night">
+            <rect width="480" height="320" fill="url(#night)"/>
+            <circle cx="404" cy="62" r="30" fill="#fff6d6"/>
+            <circle cx="392" cy="54" r="6" fill="#f0e3b4"/><circle cx="414" cy="72" r="4" fill="#f0e3b4"/>
+            <g fill="#fff"><circle cx="40" cy="36" r="1.6"/><circle cx="110" cy="60" r="1.2"/><circle cx="180" cy="28" r="1.6"/><circle cx="262" cy="52" r="1.2"/><circle cx="320" cy="24" r="1.6"/><circle cx="455" cy="120" r="1.2"/><circle cx="300" cy="96" r="1.4"/></g>
+            <path d="M0,246 Q120,222 250,238 T480,230 V320 H0Z" fill="#cfe3ec"/>
+            <use href="#s-house" x="2" y="84" width="236" height="165"/>
+            <path d="M0,268 Q150,246 270,262 T480,254 V320 H0Z" fill="#fff"/>
+            <use href="#s-truck" x="204" y="160" width="274" height="122.8"/>
+            <path d="M40,296 H200" stroke="#cfe3ec" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+            <g fill="#fff" opacity=".9"><circle cx="70" cy="110" r="2.4"/><circle cx="150" cy="150" r="2"/><circle cx="330" cy="130" r="2.4"/><circle cx="440" cy="180" r="2"/><circle cx="240" cy="90" r="2"/><circle cx="20" cy="190" r="2.2"/></g>
+          </svg>
+        </div>
+        <div>
+          <h3>The tree goes. The needles go with it.</h3>
+          <p>We carry your tree out the door and haul it away. No sap on your hands, no tree strapped to the roof of your car, no trail of needles down the hallway.</p>
+          <ul class="ticks">
+            <li>Real Christmas trees carried out and hauled off</li>
+            <li>Needles swept up on the way out</li>
+            <li>Your stand and tree skirt left wherever you want them</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Lights -->
+      <div class="panel" role="tabpanel" id="panel-lights" aria-labelledby="tab-lights" tabindex="0" hidden>
+        <div class="scene">
+          <svg viewBox="0 0 480 320" role="img" aria-label="A house at night with a ladder against the roof and the Christmas lights halfway taken down">
+            <rect width="480" height="320" fill="url(#night)"/>
+            <circle cx="70" cy="60" r="28" fill="#fff6d6"/>
+            <g fill="#fff"><circle cx="150" cy="30" r="1.6"/><circle cx="230" cy="24" r="1.2"/><circle cx="330" cy="44" r="1.6"/><circle cx="420" cy="28" r="1.2"/><circle cx="450" cy="90" r="1.6"/><circle cx="24" cy="130" r="1.2"/></g>
+            <path d="M0,262 Q130,240 250,254 T480,246 V320 H0Z" fill="#cfe3ec"/>
+            <g transform="translate(64,44) scale(1.1)">
+              <use href="#s-house" width="300" height="210"/>
+              <!-- strand still up on the left -->
+              <path d="M40,110 L150,46" stroke="#17211c" stroke-width="1.6" fill="none"/>
+              <g>
+                <circle cx="52" cy="110" r="10" fill="#ff4d4d" opacity=".35"/><ellipse cx="52" cy="110" rx="3.8" ry="5.4" fill="#ff4d4d"/>
+                <circle cx="71" cy="99" r="10" fill="#ffd166" opacity=".35"/><ellipse cx="71" cy="99" rx="3.8" ry="5.4" fill="#ffd166"/>
+                <circle cx="90" cy="88" r="10" fill="#5fe08a" opacity=".35"/><ellipse cx="90" cy="88" rx="3.8" ry="5.4" fill="#5fe08a"/>
+                <circle cx="109" cy="77" r="10" fill="#6cc5ff" opacity=".35"/><ellipse cx="109" cy="77" rx="3.8" ry="5.4" fill="#6cc5ff"/>
+                <circle cx="128" cy="66" r="10" fill="#ff4d4d" opacity=".35"/><ellipse cx="128" cy="66" rx="3.8" ry="5.4" fill="#ff4d4d"/>
+                <circle cx="145" cy="56" r="10" fill="#ffd166" opacity=".35"/><ellipse cx="145" cy="56" rx="3.8" ry="5.4" fill="#ffd166"/>
+              </g>
+              <!-- strand coming down on the right -->
+              <path d="M150,46 C196,72 226,70 246,82 C262,124 280,170 316,198" stroke="#17211c" stroke-width="1.6" fill="none"/>
+              <g>
+                <ellipse cx="178" cy="62" rx="3.6" ry="5" fill="#5fe08a"/>
+                <ellipse cx="212" cy="74" rx="3.6" ry="5" fill="#6cc5ff"/>
+                <ellipse cx="254" cy="104" rx="3.6" ry="5" fill="#ff4d4d"/>
+                <ellipse cx="272" cy="146" rx="3.6" ry="5" fill="#ffd166"/>
+                <ellipse cx="296" cy="182" rx="3.6" ry="5" fill="#5fe08a"/>
+              </g>
+              <!-- ladder -->
+              <g stroke="#e0a43a" stroke-width="5" stroke-linecap="round">
+                <path d="M270,212 L236,74"/><path d="M294,212 L260,74"/>
+              </g>
+              <g stroke="#e0a43a" stroke-width="3.5" stroke-linecap="round">
+                <path d="M265,192 h24"/><path d="M260,172 h24"/><path d="M255,152 h24"/><path d="M250,132 h24"/><path d="M245,112 h24"/><path d="M240,92 h24"/>
+              </g>
+              <!-- coil on the snow -->
+              <g fill="none" stroke="#17211c" stroke-width="2">
+                <ellipse cx="322" cy="205" rx="20" ry="7"/><ellipse cx="322" cy="201" rx="16" ry="5.5"/><ellipse cx="322" cy="197" rx="12" ry="4"/>
+              </g>
+              <circle cx="306" cy="203" r="3" fill="#ff4d4d"/><circle cx="334" cy="199" r="3" fill="#ffd166"/><circle cx="322" cy="208" r="3" fill="#6cc5ff"/>
+            </g>
+            <path d="M0,286 Q150,266 270,280 T480,272 V320 H0Z" fill="#fff"/>
+            <g fill="#fff" opacity=".9"><circle cx="40" cy="170" r="2.2"/><circle cx="420" cy="140" r="2.4"/><circle cx="452" cy="220" r="2"/><circle cx="20" cy="230" r="2"/><circle cx="260" cy="40" r="2"/></g>
+          </svg>
+        </div>
+        <div>
+          <h3>We climb the ladder so you don't.</h3>
+          <p>Roofline, gutters, bushes, railings, the big tree out front. We take every strand down, coil it so it isn't one giant knot next December, and hand it back to you boxed up.</p>
+          <ul class="ticks">
+            <li>Roofline and gutter lights</li>
+            <li>Bushes, trees, railings and porch posts</li>
+            <li>Clips and hooks pulled, not left behind</li>
+            <li>Every strand coiled and boxed for next year</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Both -->
+      <div class="panel" role="tabpanel" id="panel-both" aria-labelledby="tab-both" tabindex="0" hidden>
+        <div class="scene">
+          <svg viewBox="0 0 480 320" role="img" aria-label="A clean house on a bright winter morning, lights boxed up by the door, and the truck driving off with the tree">
+            <rect width="480" height="320" fill="url(#dawn)"/>
+            <circle cx="392" cy="86" r="34" fill="#fff3c4"/><circle cx="392" cy="86" r="50" fill="#fff3c4" opacity=".35"/>
+            <path d="M0,240 Q90,200 190,226 T360,214 T480,226 V320 H0Z" fill="#eaf4f8"/>
+            <use href="#s-truck" x="352" y="196" width="118" height="53"/>
+            <path d="M0,262 Q130,240 250,254 T480,246 V320 H0Z" fill="#dcebf2"/>
+            <use href="#s-house" x="40" y="50" width="330" height="231"/>
+            <path d="M0,286 Q150,266 270,280 T480,272 V320 H0Z" fill="#fff"/>
+            <!-- boxes of lights by the door -->
+            <g>
+              <rect x="268" y="252" width="62" height="40" rx="3" fill="#c99a5b"/>
+              <path d="M268,252 l10,-10 h62 l-10,10 z" fill="#b28447"/>
+              <path d="M330,252 l10,-10 v40 l-10,10 z" fill="#9c7038"/>
+              <rect x="276" y="264" width="46" height="16" rx="2" fill="#fbf3e4"/>
+              <text x="299" y="276" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-weight="700" font-size="10" letter-spacing="1.5" fill="#a81826">LIGHTS</text>
+            </g>
+            <g fill="#f2c14e">
+              <path d="M96,40 l3,8 8,3 -8,3 -3,8 -3,-8 -8,-3 8,-3z"/>
+              <path d="M300,56 l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2z"/>
+              <path d="M30,150 l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2z"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h3>Tree and lights, one knock.</h3>
+          <p>Most houses need both, so we do both in one visit. By the time we pull away, the tree is gone, the lights are boxed, and your house is back to normal.</p>
+          <ul class="ticks">
+            <li>Tree carried out and hauled away</li>
+            <li>All outdoor lights down, coiled and boxed</li>
+            <li>One visit, one price, quoted before we start</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <div class="candy" aria-hidden="true"></div>
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps. You only do one of them.</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>We knock</h3>
+          <p>We're walking the neighborhood after Christmas. Don't want to wait for us? Text us and we'll put your house on the route.</p>
+        </li>
+        <li>
+          <h3>You point</h3>
+          <p>Show us the tree and the lights. We give you a price right there on the porch, before we touch anything.</p>
+        </li>
+        <li>
+          <h3>We take it down</h3>
+          <p>Tree out, lights down and coiled, needles swept. You go back to your coffee.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <div class="candy" aria-hidden="true"></div>
+
+  <!-- ================= CREW ================= -->
+  <section class="crew" id="crew">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The crew</p>
+        <h2>Meet the two guys at your door.</h2>
+        <p>No franchise, no call center. Just Arlo and Gabe, a ladder, and a truck.</p>
+      </div>
+
+      <div class="people">
+        <article class="person">
+          <svg class="orn-avatar" viewBox="0 0 160 200" aria-hidden="true">
+            <path d="M80,0 V30" stroke="#f2c14e" stroke-width="2.5"/>
+            <circle cx="80" cy="30" r="8" fill="none" stroke="#f2c14e" stroke-width="4"/>
+            <rect x="66" y="36" width="28" height="18" rx="4" fill="#f2c14e"/>
+            <rect x="66" y="44" width="28" height="4" fill="#b98a1a"/>
+            <circle cx="80" cy="122" r="70" fill="url(#ballRed)"/>
+            <ellipse cx="56" cy="92" rx="16" ry="24" fill="#fff" opacity=".22" transform="rotate(28 56 92)"/>
+            <text x="80" y="150" text-anchor="middle" font-family="Berkshire Swash, Georgia, serif" font-size="84" fill="#fbf3e4">A</text>
+          </svg>
+          <h3>Arlo</h3>
+          <p class="eyebrow role">Does the talking, then the lifting</p>
+          <p class="bio">Business student at the University of Oregon and the one who'll knock on your door. Figures nobody should have to spend a January weekend untangling lights when two guys with a ladder can have it done before lunch.</p>
+          <p class="photo-note"><span class="ph">Arlo's photo goes on this ornament</span></p>
+        </article>
+
+        <article class="person">
+          <svg class="orn-avatar" viewBox="0 0 160 200" aria-hidden="true">
+            <path d="M80,0 V30" stroke="#f2c14e" stroke-width="2.5"/>
+            <circle cx="80" cy="30" r="8" fill="none" stroke="#f2c14e" stroke-width="4"/>
+            <rect x="66" y="36" width="28" height="18" rx="4" fill="#f2c14e"/>
+            <rect x="66" y="44" width="28" height="4" fill="#b98a1a"/>
+            <circle cx="80" cy="122" r="70" fill="url(#ballGreen)"/>
+            <ellipse cx="56" cy="92" rx="16" ry="24" fill="#fff" opacity=".22" transform="rotate(28 56 92)"/>
+            <text x="80" y="150" text-anchor="middle" font-family="Berkshire Swash, Georgia, serif" font-size="84" fill="#fbf3e4">G</text>
+          </svg>
+          <h3>Gabe</h3>
+          <p class="eyebrow role"><span class="ph">Gabe's title</span></p>
+          <p class="bio"><span class="ph ph-block">Gabe's bio goes here. Arlo is going to tell us what to say about him.</span></p>
+          <p class="photo-note"><span class="ph">Gabe's photo goes on this ornament</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BOOK ================= -->
+  <svg class="drift-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,46 C200,6 380,70 640,40 C860,14 1060,66 1240,34 C1320,20 1390,28 1440,40 V90 H0 Z" fill="#ffffff"/>
+    <path d="M0,68 C240,34 440,86 720,60 C960,38 1160,82 1440,54 V90 H0 Z" fill="#fbf3e4"/>
+  </svg>
+  <section class="faq" id="faq">
+    <div class="wrap faq-grid">
+      <div class="sec-head">
+        <p class="eyebrow">Good questions</p>
+        <h2>Before you ask.</h2>
+        <p>The things people ask us at the door. Got one that isn't here? Text either of us.</p>
+      </div>
+      <div class="qa">
+        <details>
+          <summary>How much does it cost?</summary>
+          <p class="ans">It depends on the size of the tree and how many lights are up. We give you a price before we touch anything, and you're free to say no. <span class="ph ph-block">Starting prices go here</span></p>
+        </details>
+        <details>
+          <summary>Do I need to be home?</summary>
+          <p class="ans">Yes, for a few minutes. We need an adult to show us what's coming down and to OK the price. After that you can leave us to it.</p>
+        </details>
+        <details>
+          <summary>Do I have to take the ornaments off the tree first?</summary>
+          <p class="ans">Yes please. Ornaments, tree lights and anything you want to keep should be off before we carry it out. Once the tree is hauled away we can't get things back.</p>
+        </details>
+        <details>
+          <summary>What happens to my lights?</summary>
+          <p class="ans">They stay with you. We take every strand down, coil it so it doesn't tangle, box it up and hand it back for next year.</p>
+        </details>
+        <details>
+          <summary>What if the weather is bad?</summary>
+          <p class="ans">If there's ice, heavy snow or high wind, we stay off the ladder and move your takedown to the next safe day. You only pay for work we actually did.</p>
+        </details>
+        <details>
+          <summary>How do I pay?</summary>
+          <p class="ans">You pay when the job is done, not before. <span class="ph ph-block">Payment methods go here</span></p>
+        </details>
+        <details>
+          <summary>What areas do you cover?</summary>
+          <p class="ans"><span class="ph ph-block">Neighborhoods go here</span> Not sure if you're in range? Text us your address and we'll tell you.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="quote">
+    <div class="wrap book-grid">
+      <div>
+        <p class="eyebrow">Free quote</p>
+        <h2>Get your quote today.</h2>
+        <p class="lede">Missed the knock, or don't want to wait for us to reach your street? Tell us what needs to come down and where. We'll get back to you with a price and a time.</p>
+        <p class="eyebrow next-title">What happens after you hit send</p>
+        <ol class="next">
+          <li>Your request goes straight to Arlo and Gabe.</li>
+          <li>One of us texts, calls or emails you a price, whichever you picked.</li>
+          <li>You choose a day. We show up and take it all down.</li>
+        </ol>
+        <dl class="facts">
+          <div class="fact"><dt>Rather text or call?</dt><dd class="nums"><a href="tel:+13038950705"><span>Arlo</span>(303) 895-0705</a><a href="tel:+13033458777"><span>Gabe</span>(303) 345-8777</a></dd></div>
+          <div class="fact"><dt>Where we work</dt><dd><span class="ph">Your neighborhoods here</span></dd></div>
+          <div class="fact"><dt>When</dt><dd><span class="ph">Dates and hours here</span></dd></div>
+        </dl>
+      </div>
+
+      <div class="form-wrap">
+        <svg class="peek-head" viewBox="0 0 200 210" aria-hidden="true"><use href="#santa-head"/></svg>
+        <span class="mitt l" aria-hidden="true"></span><span class="mitt r" aria-hidden="true"></span>
+
+        <div class="form-card">
+          <form id="quoteForm" novalidate>
+            <h3>Tell us about your takedown</h3>
+            <p class="sub">Takes about a minute. No payment, no commitment.</p>
+
+            <div class="fgrid">
+              <fieldset class="field full">
+                <legend>What needs to come down?</legend>
+                <div class="picks">
+                  <label class="pick">
+                    <input type="checkbox" name="wants_tree" id="wantsTree">
+                    <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="9" y="17" width="4" height="4" fill="currentColor"/><polygon points="11,1 20,17 2,17" fill="currentColor"/></svg>
+                    Christmas tree
+                  </label>
+                  <label class="pick">
+                    <input type="checkbox" name="wants_lights" id="wantsLights">
+                    <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="8.5" y="2" width="5" height="5" rx="1" fill="currentColor"/><ellipse cx="11" cy="13.5" rx="5.5" ry="7" fill="currentColor"/></svg>
+                    Outdoor lights
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field" id="treeHeightField" hidden>
+                <label for="treeHeight">How tall is the tree?</label>
+                <select id="treeHeight" name="tree_height">
+                  <option value="not_sure">Not sure</option>
+                  <option value="under_6ft">Under 6 ft</option>
+                  <option value="6_to_8ft">6 to 8 ft</option>
+                  <option value="over_8ft">Over 8 ft</option>
+                </select>
+              </div>
+              <div class="field" id="storiesField" hidden>
+                <label for="homeStories">How tall is the house?</label>
+                <select id="homeStories" name="home_stories">
+                  <option value="not_sure">Not sure</option>
+                  <option value="1">One story</option>
+                  <option value="2">Two stories</option>
+                  <option value="3_plus">Three or more</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="fullName">Your name</label>
+                <input id="fullName" name="full_name" type="text" autocomplete="name" required minlength="2" maxlength="120">
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="30">
+              </div>
+              <div class="field full">
+                <label for="street">Street address</label>
+                <input id="street" name="street_address" type="text" autocomplete="street-address" required minlength="3" maxlength="200">
+              </div>
+              <div class="field">
+                <label for="city">City <span class="opt">(optional)</span></label>
+                <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="100">
+              </div>
+              <div class="field">
+                <label for="zip">ZIP <span class="opt">(optional)</span></label>
+                <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="12">
+              </div>
+              <div class="field full">
+                <label for="prefDate">Best day for us to come by <span class="opt">(optional)</span></label>
+                <input id="prefDate" name="preferred_date" type="date">
+              </div>
+              <div class="field full">
+                <label for="notes">Anything we should know? <span class="opt">(optional)</span></label>
+                <textarea id="notes" name="notes" maxlength="1000" placeholder="Steep roof, lights in the big oak, dog in the yard…"></textarea>
+              </div>
+              <fieldset class="field full">
+                <legend>How should we send your quote?</legend>
+                <div class="radios">
+                  <label><input type="radio" name="contact_method" value="text" checked> Text me</label>
+                  <label><input type="radio" name="contact_method" value="call"> Call me</label>
+                  <label><input type="radio" name="contact_method" value="email"> Email me</label>
+                </div>
+              </fieldset>
+              <div class="field full">
+                <label class="agree">
+                  <input type="checkbox" id="agree" name="agreed_to_terms" required>
+                  <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and it's OK to contact me about this quote.</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button class="btn btn-red" type="submit" id="quoteSubmit">Get my quote</button>
+            <p class="form-msg" id="formMsg" role="alert"></p>
+          </form>
+
+          <div class="form-done" id="formDone" hidden tabindex="-1">
+            <svg viewBox="0 0 220 300" aria-hidden="true"><use href="#santa-wave"/></svg>
+            <h3>You're on the route.</h3>
+            <p>Thanks, <span id="doneName">neighbor</span>. We've got your request and we'll be in touch with your quote soon.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="callbar" id="callbar">
+  <a class="btn btn-ghost" href="sms:+13038950705">Text us</a>
+  <a class="btn btn-red" href="#quote">Get a quote</a>
+</div>
+
+<div class="candy" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <svg class="santa-foot" viewBox="0 0 220 300" role="img" aria-label="Santa waving goodbye"><use href="#santa-wave"/></svg>
+    <p class="slogan">Your Christmas, <em>our problem.</em></p>
+    <ul class="foot-links">
+      <li><a href="#what">What we do</a></li>
+      <li><a href="#quote">Get a quote</a></li>
+      <li><a href="terms.html">Terms of Service</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+    </ul>
+    <small>&copy; 2026 Wrap It Up</small>
+  </div>
+</footer>
+
+<script>
+  /* Supabase connection for the quote form.
+     Both values are meant to be public: this key can only add a new row to quote_requests, never read them.
+     See supabase/schema.sql for the table and its rules. */
+  window.TAKEDOWN_CONFIG = {
+    supabaseUrl: "",
+    supabaseAnonKey: ""
+  };
+</script>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COLORS = ['#ff4d4d', '#ffd166', '#5fe08a', '#6cc5ff', '#ff9f43'];
+
+  /* ---------- String lights under the nav ---------- */
+  var lights = document.getElementById('lights');
+  function buildLights() {
+    var W = lights.getBoundingClientRect().width || window.innerWidth;
+    var swag = W < 600 ? 96 : 132;
+    var n = Math.max(3, Math.round(W / swag));
+    var w = W / n, sag = 30, top = 2;
+    var wire = 'M0,' + top, bulbs = '', k = 0;
+    for (var i = 0; i < n; i++) {
+      var x0 = i * w, x1 = x0 + w, cx = x0 + w / 2;
+      wire += ' Q' + cx.toFixed(1) + ',' + (top + sag) + ' ' + x1.toFixed(1) + ',' + top;
+      [0.17, 0.5, 0.83].forEach(function (t) {
+        var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1;
+        var y = top + 2 * (1 - t) * t * sag;
+        var c = COLORS[k % COLORS.length];
+        var delay = ((k * 0.37) % 3).toFixed(2), dur = (2.4 + (k % 4) * 0.5).toFixed(1);
+        var anim = 'style="animation-delay:-' + delay + 's;animation-duration:' + dur + 's"';
+        bulbs += '<g transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')">' +
+          '<circle class="bulb-glow" cy="14" r="17" fill="' + c + '" ' + anim + '/>' +
+          '<rect x="-3" y="0" width="6" height="6" rx="1.5" fill="#1d2a24"/>' +
+          '<ellipse class="bulb" cy="14.5" rx="6" ry="9" fill="' + c + '" ' + anim + '/>' +
+          '<ellipse cx="-2" cy="11" rx="1.6" ry="3" fill="#fff" opacity=".55"/></g>';
+        k++;
+      });
+    }
+    lights.setAttribute('viewBox', '0 0 ' + W + ' 62');
+    lights.innerHTML = '<path d="' + wire + '" fill="none" stroke="#1d2a24" stroke-width="2.5"/>' + bulbs;
+  }
+  buildLights();
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(buildLights, 150); });
+
+  /* ---------- The big tree ---------- */
+  var tree = document.getElementById('tree');
+  (function buildTree() {
+    // [top, base, half-width, scallops, fill] from the bottom tier up
+    var tiers = [[250, 440, 170, 7, '#1c6e45'], [175, 345, 138, 6, '#218052'], [105, 255, 104, 5, '#26915d'], [45, 165, 68, 4, '#2ba36a']];
+    function side(t, s) { var h = t[1] - t[0]; return [(2 * (1 - s) * s * 0.45 + s * s) * t[2], t[0] + (2 * (1 - s) * s * 0.62 + s * s) * h]; }
+    function tierPath(t, dy) {
+      dy = dy || 0; var top = t[0] + dy, base = t[1] + dy, hw = t[2], n = t[3], h = base - top, w = 2 * hw / n;
+      var d = 'M200,' + top + ' Q' + (200 + hw * 0.45) + ',' + (top + h * 0.62) + ' ' + (200 + hw) + ',' + base;
+      for (var i = 1; i <= n; i++) { var x1 = 200 + hw - i * w; d += ' Q' + (x1 + w / 2) + ',' + (base + 18) + ' ' + x1 + ',' + base; }
+      return d + ' Q' + (200 - hw * 0.45) + ',' + (top + h * 0.62) + ' 200,' + top + 'Z';
+    }
+    var defs = '<defs><radialGradient id="halo"><stop offset="0" stop-color="#f2c14e" stop-opacity=".3"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient>';
+    var body = '<rect x="185" y="428" width="30" height="60" fill="#6b4226"/><rect x="185" y="428" width="30" height="22" fill="#3f2615"/>';
+    tiers.forEach(function (t, i) {
+      defs += '<clipPath id="tc' + i + '"><path d="' + tierPath(t) + '"/></clipPath>';
+      body += '<path d="' + tierPath(t) + '" fill="' + t[4] + '"/>';
+      if (tiers[i + 1]) body += '<path d="' + tierPath(tiers[i + 1], 12) + '" fill="#06281a" opacity=".38" clip-path="url(#tc' + i + ')"/>';
+      // snow resting on the boughs
+      [0.9, 0.6].forEach(function (s) {
+        var p = side(t, s), a = side(t, s - 0.03), b = side(t, s + 0.03);
+        var ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+        var rx = (9 + t[2] * 0.05) * (s > 0.8 ? 1 : 0.8);
+        [1, -1].forEach(function (sg) {
+          var x = 200 + sg * (p[0] - 3), y = p[1] - 2;
+          body += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="5.5" fill="#fff" opacity=".95" transform="rotate(' + (sg * ang).toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>';
+        });
+      });
+    });
+    defs += '</defs>';
+
+    // garlands of lights
+    var k = 0;
+    [[3, 120, 26, 4], [2, 205, 38, 6], [1, 295, 44, 8], [0, 390, 48, 9]].forEach(function (g) {
+      var t = tiers[g[0]], y0 = g[1], sag = g[2], n = g[3];
+      var half = t[2] * ((y0 - t[0]) / (t[1] - t[0])) * 0.8;
+      var x0 = 200 - half, x1 = 200 + half;
+      body += '<path d="M' + x0 + ',' + y0 + ' Q200,' + (y0 + sag) + ' ' + x1 + ',' + y0 + '" fill="none" stroke="#0b3321" stroke-width="1.6"/>';
+      for (var i = 0; i < n; i++) {
+        var u = (i + 0.5) / n;
+        var x = (1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * 200 + u * u * x1;
+        var y = y0 + 2 * (1 - u) * u * sag + 3;
+        var c = COLORS[k % COLORS.length];
+        body += '<circle class="glw" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="10" fill="' + c + '" style="animation-delay:-' + ((k * 0.41) % 2.6).toFixed(2) + 's"/>' +
+                '<circle class="gl" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.2" fill="' + c + '"/>';
+        k++;
+      }
+    });
+
+    // ornaments: [x, y, colour, radius]
+    var R = '#e23146', G = '#f2c14e', C = '#fbf3e4';
+    var orns = [[186, 96, R, 8], [216, 148, G, 8], [180, 152, C, 7],
+                [152, 240, G, 9], [246, 238, R, 9], [200, 196, C, 8],
+                [122, 326, R, 10], [202, 284, G, 9], [276, 322, C, 9], [168, 330, G, 8], [236, 334, R, 8],
+                [88, 418, G, 10], [158, 384, R, 10], [242, 420, C, 10], [312, 412, R, 10], [200, 426, G, 9], [130, 428, C, 8], [278, 380, G, 9]];
+    orns.forEach(function (o, i) {
+      var x = o[0], y = o[1], r = o[3];
+      body += '<g class="orn" style="--fall:' + (492 - y) + 'px;--d:' + ((i * 0.07) % 0.55).toFixed(2) + 's">' +
+        '<rect x="' + (x - 2.5) + '" y="' + (y - r - 4) + '" width="5" height="5" rx="1" fill="#b98a1a"/>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + o[2] + '"/>' +
+        '<circle cx="' + (x - r * 0.32) + '" cy="' + (y - r * 0.32) + '" r="' + (r * 0.28).toFixed(1) + '" fill="#fff" opacity=".6"/></g>';
+    });
+
+    // star
+    var pts = [];
+    for (var i = 0; i < 10; i++) {
+      var rad = i % 2 ? 11 : 27, a = -Math.PI / 2 + i * Math.PI / 5;
+      pts.push((200 + rad * Math.cos(a)).toFixed(1) + ',' + (40 + rad * Math.sin(a)).toFixed(1));
+    }
+    body += '<g class="star"><circle cx="200" cy="40" r="44" fill="url(#halo)"/><polygon points="' + pts.join(' ') + '" fill="#f2c14e" stroke="#fff3c4" stroke-width="2" stroke-linejoin="round"/></g>';
+
+    tree.innerHTML = defs +
+      '<circle cx="200" cy="270" r="250" fill="url(#halo)"/>' +
+      '<path d="M-130,650 Q-40,468 200,468 Q440,468 530,650 Z" fill="#fff"/>' +
+      '<ellipse cx="200" cy="486" rx="96" ry="9" fill="#b9d3df" opacity=".75"/>' +
+      '<g id="treeBody">' + body + '</g>' +
+      '<path d="M120,496 Q160,474 204,480 Q250,474 286,496 Q204,512 120,496Z" fill="#fff"/>';
+  })();
+
+  var btn = document.getElementById('takedown');
+  btn.addEventListener('click', function () {
+    var down = tree.classList.toggle('down');
+    btn.setAttribute('aria-pressed', String(down));
+    btn.textContent = down ? 'Put it back up' : 'Take it down';
+    tree.setAttribute('aria-label', down
+      ? 'An empty snowdrift where the Christmas tree used to be'
+      : 'A big decorated Christmas tree standing in the snow');
+  });
+
+  /* ---------- Tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (j === null) return;
+      e.preventDefault();
+      selectTab(tabs[(j + tabs.length) % tabs.length], true);
+    });
+  });
+
+  /* ---------- Phone bar: step aside while the survey is on screen ---------- */
+  var callbar = document.getElementById('callbar');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      callbar.classList.toggle('is-hidden', entries[0].isIntersecting);
+    }, { threshold: 0.12 }).observe(document.querySelector('.form-wrap'));
+  }
+
+  /* ---------- Quote survey ---------- */
+  var form = document.getElementById('quoteForm');
+  var msg = document.getElementById('formMsg');
+  var wantsTree = document.getElementById('wantsTree'), wantsLights = document.getElementById('wantsLights');
+  function syncExtras() {
+    document.getElementById('treeHeightField').hidden = !wantsTree.checked;
+    document.getElementById('storiesField').hidden = !wantsLights.checked;
+  }
+  wantsTree.addEventListener('change', syncExtras);
+  wantsLights.addEventListener('change', syncExtras);
+  var dateInput = document.getElementById('prefDate');
+  var now = new Date();
+  dateInput.min = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.textContent = '';
+    if (form.website.value) return; // filled only by bots
+    if (!wantsTree.checked && !wantsLights.checked) {
+      msg.textContent = 'Pick at least one: the tree, the lights, or both.';
+      wantsTree.focus();
+      return;
+    }
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    var v = function (name) { return form.elements[name].value.trim(); };
+    var row = {
+      full_name: v('full_name'),
+      email: v('email').toLowerCase(),
+      phone: v('phone'),
+      street_address: v('street_address'),
+      city: v('city') || null,
+      zip: v('zip') || null,
+      wants_tree: wantsTree.checked,
+      wants_lights: wantsLights.checked,
+      tree_height: wantsTree.checked ? v('tree_height') : null,
+      home_stories: wantsLights.checked ? v('home_stories') : null,
+      preferred_date: v('preferred_date') || null,
+      contact_method: form.elements.contact_method.value,
+      notes: v('notes') || null,
+      agreed_to_terms: true
+    };
+
+    var cfg = window.TAKEDOWN_CONFIG || {};
+    if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+      // No database connected yet: hand the request to the visitor's own messages app, addressed to Arlo.
+      var labels = { under_6ft: 'under 6 ft', '6_to_8ft': '6 to 8 ft', over_8ft: 'over 8 ft', not_sure: 'not sure', '1': 'one story', '2': 'two stories', '3_plus': 'three or more stories' };
+      var lines = ["Hi, I'd like a Wrap It Up quote.", 'Name: ' + row.full_name];
+      if (row.wants_tree) lines.push('Christmas tree: ' + labels[row.tree_height]);
+      if (row.wants_lights) lines.push('Outdoor lights, house: ' + labels[row.home_stories]);
+      lines.push('Address: ' + [row.street_address, row.city, row.zip].filter(Boolean).join(', '));
+      lines.push('Phone: ' + row.phone, 'Email: ' + row.email);
+      if (row.preferred_date) lines.push('Best day: ' + row.preferred_date);
+      if (row.notes) lines.push('Notes: ' + row.notes);
+      lines.push('Send my quote by: ' + row.contact_method);
+      window.location.href = 'sms:+13038950705?&body=' + encodeURIComponent(lines.join('\n'));
+      msg.textContent = "We opened a text to Arlo with your details. Hit send in your messages app to finish. Nothing opened? Text (303) 895-0705.";
+      return;
+    }
+
+    var submit = document.getElementById('quoteSubmit');
+    submit.disabled = true; submit.textContent = 'Sending…';
+    fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/quote_requests', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': cfg.supabaseAnonKey,
+        'Authorization': 'Bearer ' + cfg.supabaseAnonKey,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(row)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('Save failed: ' + res.status);
+      form.hidden = true;
+      var done = document.getElementById('formDone');
+      document.getElementById('doneName').textContent = row.full_name.split(' ')[0];
+      done.hidden = false; done.focus();
+    }).catch(function () {
+      submit.disabled = false; submit.textContent = 'Get my quote';
+      msg.textContent = "Something went wrong and your request didn't go through. Please try again, or text Arlo at (303) 895-0705.";
+    });
+  });
+
+  /* ---------- Snow ---------- */
+  var canvas = document.getElementById('snow');
+  if (reduceMotion) { canvas.remove(); return; }
+  var ctx = canvas.getContext('2d'), flakes = [], W = 0, H = 0, dpr = 1;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var want = Math.round(Math.min(130, W / 11));
+    while (flakes.length < want) flakes.push(flake(true));
+    flakes.length = want;
+  }
+  function flake(anywhere) {
+    return { x: Math.random() * W, y: anywhere ? Math.random() * H : -8, r: 1 + Math.random() * 2.6,
+             v: 0.35 + Math.random() * 0.9, sway: Math.random() * Math.PI * 2, a: 0.45 + Math.random() * 0.5 };
+  }
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.v * (0.6 + f.r * 0.25); f.sway += 0.012; f.x += Math.sin(f.sway) * 0.35;
+      if (f.y > H + 8) flakes[i] = f = flake(false);
+      ctx.globalAlpha = f.a; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fillStyle = '#fff'; ctx.fill();
+    }
+    if (!document.hidden) requestAnimationFrame(tick);
+  }
+  size(); window.addEventListener('resize', size);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) requestAnimationFrame(tick); });
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
